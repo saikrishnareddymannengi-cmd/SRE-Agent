@@ -50,7 +50,7 @@ Edit the `.env` file and add your OpenAI API key:
 nano .env
 
 # Add this line (replace with your actual key):
-OPENAI_API_KEY=sk-your-openai-api-key-here
+OPENAI_API_KEY=<YOUR_OPENAI_API_KEY>
 ```
 
 Then restart the services:
