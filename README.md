@@ -2,7 +2,7 @@
 
 A LangGraph-based Redis SRE Agent for intelligent infrastructure monitoring and incident response.
 
-📖 For more details, check out our [documentation](https://redis-applied-ai.github.io/redis-sre-agent/).
+See the [local documentation](docs/index.md) and [Redis Applied AI project documentation](https://redis-applied-ai.github.io/redis-sre-agent/) for background. This repository is a development project; its relationship to the referenced upstream resources and redistribution terms must be verified before any general release.
 
 ## Overview
 
@@ -19,6 +19,17 @@ Redis SRE Agent is an AI teammate for Redis operations. It answers questions fro
 
 <img src="images/sre-arch-flow.png" style="max-width: 800px;"/>
 
+## Offline snapshot triage
+
+Try deterministic Redis INFO diagnostics without an API key, network connection or a running Redis instance:
+
+```sh
+python3 scripts/redis_snapshot_triage.py examples/redis-info-demo.txt
+python3 -m unittest discover -s tests/offline -v
+```
+
+The tool flags capacity pressure, persistence errors and historical counters. It returns indications to investigate, not root-cause conclusions or remediation commands. Only selected metrics are retained; sanitize your snapshot before sharing it.
+
 ## Quick Start
 
 ### Prerequisites
@@ -29,8 +40,8 @@ Redis SRE Agent is an AI teammate for Redis operations. It answers questions fro
 ### Development Setup
 ```bash
 # Clone and setup
-git clone <repo-url>
-cd redis-sre-agent
+git clone https://github.com/saikrishnareddymannengi-cmd/SRE-Agent.git
+cd SRE-Agent
 
 # Install dependencies
 uv sync
@@ -40,13 +51,13 @@ cp .env.example .env
 # Edit .env with your API keys and configuration
 
 # Start Redis 8
-docker run -d -p 6379:6379 redis:8-alpine
+docker run -d -p 127.0.0.1:7843:6379 redis:8-alpine
 
 # Start worker
 uv run redis-sre-agent worker
 
 # Start API
-uv run uvicorn redis_sre_agent.api.app:app --host 0.0.0.0 --port 8000 --reload
+uv run uvicorn redis_sre_agent.api.app:app --host 127.0.0.1 --port 8000 --reload
 ```
 
 ### Usage
@@ -70,6 +81,10 @@ curl http://localhost:8000/api/v1/tasks/{task_id}
 The agent uses an **extensible tool system** that provides interfaces for different SRE capabilities.
 
 For details on adding integrations and custom providers, see [Tool Providers](docs/how-to/tool-providers.md).
+
+## Contribute safely
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for tests and pull requests, and [SECURITY.md](SECURITY.md) for credential handling, reporting issues and deployment limitations.
 
 ## Project Status
 
