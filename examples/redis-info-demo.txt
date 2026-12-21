@@ -1,0 +1,12 @@
+# Memory
+used_memory:95000000
+maxmemory:100000000
+# Clients
+connected_clients:450
+maxclients:1000
+blocked_clients:2
+# Stats
+evicted_keys:24
+rejected_connections:0
+# Persistence
+rdb_last_bgsave_status:ok
