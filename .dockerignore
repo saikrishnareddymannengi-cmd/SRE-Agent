@@ -1,0 +1,22 @@
+# Do not bake local configuration or credentials into image layers.
+.env
+.env.*
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/CREDENTIALS_AND_ACCESS.md
+.git
+**/.DS_Store
+**/__pycache__
+**/*.pyc
+.venv
+**/node_modules
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+htmlcov
+artifacts
+site
